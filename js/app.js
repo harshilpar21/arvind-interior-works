@@ -9,6 +9,9 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const wa = (msg) => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msg)}`;
   const tel = (n) => `tel:+91${n}`;
+  const IMG = (n, sm) => `assets/rooms/${sm ? 'sm/' : ''}${n}.jpg`;
+  // rooms with a real photo come first in each space
+  D.categories.forEach(c => { c.rooms = c.rooms.map((r, i) => [r, i]).sort((a, b) => (!!b[0].img - !!a[0].img) || a[1] - b[1]).map(x => x[0]); });
   const arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
   /* ---------- contact info ---------- */
@@ -66,7 +69,7 @@
       // remove finished animation classes, otherwise browsers can flatten the 3D room
       this.wrap.addEventListener('animationend', (e) => { if (e.target === this.wrap && !/out-/.test(this.wrap.className)) this.wrap.className = 'room-wrap'; });
       stage.addEventListener('animationend', (e) => { if (e.target === stage) stage.classList.remove('fadein'); });
-      this.ry = this.tRy = this.o.base; this.rx = this.tRx = -4; this.extra = 0;
+      this.ry = this.tRy = 0; this.rx = this.tRx = -4; this.extra = 0;
       this.visible = true; this.dragging = false; this.lastDrag = 0;
       this.set(scene);
       if (this.o.drag) this.bindDrag();
@@ -74,7 +77,17 @@
       views.push(this);
     }
     set(scene, dir) {
-      const swap = () => { this.wrap.innerHTML = ''; this.room = SC.buildRoom(scene); this.wrap.appendChild(this.room); this.apply(); };
+      const swap = () => {
+        this.wrap.innerHTML = '';
+        const it = typeof scene === 'string' ? { scene } : scene;
+        this.photo = !!it.img;
+        if (this.photo) {
+          // real photo shown as a 3D "window" you can look around in
+          this.room = document.createElement('div'); this.room.className = 'photo';
+          this.room.innerHTML = `<img src="${IMG(it.img)}" alt="${it.alt || ''}" draggable="false"><i class="sheen"></i>`;
+        } else this.room = SC.buildRoom(it.scene);
+        this.wrap.appendChild(this.room); this.apply();
+      };
       const play = (cls) => { this.wrap.className = 'room-wrap'; void this.wrap.offsetWidth; this.wrap.classList.add(cls); };
       if (!dir || reduce) {
         swap();
@@ -85,7 +98,13 @@
       clearTimeout(this.t1);
       this.t1 = setTimeout(() => { swap(); play(dir > 0 ? 'in-r' : 'in-l'); this.stage.classList.remove('fading'); }, 380);
     }
-    apply() { if (this.room) { this.room.style.setProperty('--ry', this.ry.toFixed(2) + 'deg'); this.room.style.setProperty('--rx', this.rx.toFixed(2) + 'deg'); } }
+    apply() {
+      if (!this.room) return;
+      const st = this.room.style;
+      st.setProperty('--ry', this.ry.toFixed(2) + 'deg'); st.setProperty('--rx', this.rx.toFixed(2) + 'deg');
+      if (this.photo) { st.setProperty('--px', this.ry.toFixed(2)); st.setProperty('--py', (this.rx + 4).toFixed(2)); }
+    }
+    get base() { return this.photo ? 0 : this.o.base; }
     bindDrag() {
       let sx, sy, sRy, sRx, st;
       this.stage.addEventListener('pointerdown', (e) => {
@@ -100,7 +119,7 @@
         if (!this.dragging) return;
         this.dragging = false; this.lastDrag = performance.now();
         const dx = (e.clientX || sx) - sx, dt = performance.now() - st;
-        if (this.o.onSwipe && Math.abs(dx) > 70 && dt < 380) { this.tRy = this.o.base; this.o.onSwipe(dx < 0 ? 1 : -1); }
+        if (this.o.onSwipe && Math.abs(dx) > 70 && dt < 380) { this.tRy = this.base; this.o.onSwipe(dx < 0 ? 1 : -1); }
       };
       window.addEventListener('pointerup', end);
       window.addEventListener('pointercancel', () => { this.dragging = false; this.lastDrag = performance.now(); });
@@ -108,7 +127,7 @@
     tick(t) {
       if (!this.visible) return;
       if (!this.dragging && t - this.lastDrag > 2200 && !reduce) {
-        this.tRy = this.o.base + Math.sin(t / 2600) * this.o.sway + this.extra;
+        this.tRy = this.base + Math.sin(t / 2600) * this.o.sway + this.extra;
         this.tRx += (-4 + Math.sin(t / 3700) * 2 - this.tRx) * .05;
       }
       this.ry += (this.tRy - this.ry) * .08; this.rx += (this.tRx - this.rx) * .08;
@@ -119,9 +138,9 @@
   requestAnimationFrame(loop);
 
   /* hero + before/after rooms */
-  const hero = new View3D($('#heroStage'), 'living', { base: -18, sway: 10 });
-  const baB = new View3D($('#baBefore'), 'empty', { base: -14, sway: 8, drag: false });
-  const baA = new View3D($('#baAfterStage'), 'living', { base: -14, sway: 8, drag: false });
+  const hero = new View3D($('#heroStage'), { img: 'hero-living', scene: 'living', alt: 'Warm modern living room designed by Arvind Interior Works' }, { sway: 12 });
+  new View3D($('#baBefore'), { img: 'before-empty', scene: 'empty', alt: 'Empty room before renovation' }, { sway: 6, drag: false });
+  new View3D($('#baAfterStage'), { img: 'after-living', scene: 'living', alt: 'Finished living room after renovation' }, { sway: 6, drag: false });
   const ba = $('#ba');
   const setBA = (v) => ba.style.setProperty('--p', v + '%');
   $('#baRange').addEventListener('input', (e) => setBA(e.target.value));
@@ -156,7 +175,7 @@
     return `<div class="door-wall">
         <span class="door-plate">${c.door === 'teak' ? c.short.toUpperCase() : plate}</span>
         <div class="door-frame">
-          <div class="door-inside">${SC.peek(c.rooms[0].scene)}</div>
+          <div class="door-inside">${c.rooms[0].img ? `<img src="${IMG(c.rooms[0].img, 1)}" alt="" loading="lazy">` : SC.peek(c.rooms[0].scene)}</div>
           ${c.door === 'slide' ? '<span class="open-sign">OPEN</span>' : ''}
           ${leaves}
         </div>${extra}
@@ -184,21 +203,60 @@
   }), { threshold: .6 });
   $$('.door-card').forEach(d => peekIO.observe(d));
 
+  /* ---------- featured designs: 3D coverflow ---------- */
+  const feat = [];
+  D.categories.forEach(c => c.rooms.forEach((r) => { if (r.img && !feat.some(f => f.r.img === r.img)) feat.push({ c, r }); }));
+  const track = $('#galTrack');
+  track.innerHTML = feat.map((f, k) => `<button class="gcard" data-k="${k}"><img src="${IMG(f.r.img, 1)}" alt="${f.r.name} – ${f.c.name}" loading="lazy"><span><small>${f.c.short}</small>${f.r.name}</span></button>`).join('');
+  const gcards = $$('.gcard', track);
+  let galTouched = false;
+  function flow() {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    gcards.forEach(g => {
+      const d = clamp((g.offsetLeft + g.offsetWidth / 2 - mid) / g.offsetWidth, -2.5, 2.5);
+      g.style.transform = `perspective(900px) rotateY(${-d * 28}deg) scale(${1 - Math.min(Math.abs(d), 1.5) * .12})`;
+      g.style.zIndex = 10 - Math.round(Math.abs(d) * 2);
+      g.classList.toggle('mid', Math.abs(d) < .5);
+    });
+  }
+  track.addEventListener('scroll', () => requestAnimationFrame(flow), { passive: true });
+  addEventListener('resize', flow);
+  track.addEventListener('click', (e) => {
+    const g = e.target.closest('.gcard'); if (!g) return;
+    galTouched = true;
+    const f = feat[+g.dataset.k];
+    if (!g.classList.contains('mid')) { track.scrollTo({ left: g.offsetLeft + g.offsetWidth / 2 - track.clientWidth / 2, behavior: 'smooth' }); return; }
+    openCat(f.c, g, true, f.c.rooms.indexOf(f.r));
+  });
+  $('#galPrev').addEventListener('click', () => { galTouched = true; track.scrollBy({ left: -track.clientWidth * .6, behavior: 'smooth' }); });
+  $('#galNext').addEventListener('click', () => { galTouched = true; track.scrollBy({ left: track.clientWidth * .6, behavior: 'smooth' }); });
+  // gentle auto-play until the visitor touches it
+  ['pointerdown', 'touchstart', 'wheel'].forEach(ev => track.addEventListener(ev, () => { galTouched = true; }, { passive: true }));
+  setInterval(() => {
+    if (galTouched || cat || reduce) return;
+    const r = track.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+    track.scrollTo({ left: end ? 0 : track.scrollLeft + gcards[0].offsetWidth * .9, behavior: 'smooth' });
+  }, 3200);
+  requestAnimationFrame(flow);
+
   /* =========================================================
      INSIDE A SPACE
      ========================================================= */
   const inside = $('#inside'), portal = $('#portal');
-  let cat = null, cur = 0, card = null, busy = false, pushed = false, inView = null;
+  let cat = null, cur = 0, card = null, origin = null, busy = false, pushed = false, inView = null;
 
-  function frameRect(el) { return el.querySelector('.door-frame').getBoundingClientRect(); }
+  function frameRect(el) { return (el.querySelector('.door-frame') || el).getBoundingClientRect(); }
   function portalTo(r) { portal.style.transform = `translate(${r.left}px, ${r.top}px) scale(${r.width / innerWidth}, ${r.height / innerHeight})`; }
 
-  function openCat(c, el, push = true) {
+  function openCat(c, el, push = true, start = 0) {
     if (busy || cat) return;
-    busy = true; cat = c; card = el; cur = 0;
-    el.classList.remove('peek'); el.classList.add('open');
+    busy = true; cat = c; origin = el; cur = start;
+    card = el.classList.contains('door-card') ? el : null;
+    if (card) { el.classList.remove('peek'); el.classList.add('open'); }
     setTimeout(() => {
       portal.style.setProperty('--pc', c.color);
+      portal.style.backgroundImage = c.rooms[cur].img ? `url(${IMG(c.rooms[cur].img, 1)})` : '';
       portal.style.transition = 'none'; portalTo(frameRect(el)); portal.style.visibility = 'visible';
       void portal.offsetWidth;
       portal.style.transition = 'transform .7s cubic-bezier(.6,.05,.25,1)';
@@ -210,7 +268,7 @@
         if (push) { history.pushState({ space: c.id }, '', '#space-' + c.id); pushed = true; } else pushed = false;
         setTimeout(() => { portal.style.visibility = 'hidden'; busy = false; $('#backBtn').focus({ preventScroll: true }); }, 450);
       }, reduce ? 50 : 650);
-    }, reduce ? 50 : 750);
+    }, reduce ? 50 : (card ? 750 : 80));
   }
 
   function closeCat() {
@@ -221,10 +279,11 @@
     document.body.classList.remove('lock', 'hide-dock');
     setTimeout(() => {
       portal.style.transition = 'transform .65s cubic-bezier(.6,.05,.25,1)';
-      portalTo(frameRect(card));
+      portalTo(frameRect(origin));
       setTimeout(() => {
         portal.style.visibility = 'hidden';
-        card.classList.remove('open'); card.focus({ preventScroll: true });
+        if (card) card.classList.remove('open');
+        origin.focus({ preventScroll: true });
         cat = null; busy = false;
       }, 650);
     }, 250);
@@ -235,15 +294,15 @@
     $('#inEyebrow').textContent = cat.short + ' interiors';
     $('#inTitle').textContent = cat.name;
     $('#inWa').dataset.msg = `Hi Arvind Interior Works, I'm interested in interiors for my ${cat.name.toLowerCase()} space. Please share details.`;
-    $('#chips').innerHTML = cat.rooms.map((r, i) => `<button class="chip" data-i="${i}">${r.name}</button>`).join('');
-    if (!inView) inView = new View3D($('#inStage'), cat.rooms[0].scene, { base: -20, sway: 14, onSwipe: (d) => step(d) });
-    showRoom(0, 0);
+    $('#chips').innerHTML = cat.rooms.map((r, i) => `<button class="chip" data-i="${i}">${r.img ? `<img src="${IMG(r.img, 1)}" alt="" loading="lazy">` : '<i class="c3d">3D</i>'}${r.name}</button>`).join('');
+    if (!inView) inView = new View3D($('#inStage'), cat.rooms[cur], { base: -20, sway: 12, onSwipe: (d) => step(d) });
+    showRoom(cur, 0);
   }
 
   function showRoom(i, dir) {
     const n = cat.rooms.length; cur = (i + n) % n;
     const r = cat.rooms[cur];
-    inView.set(r.scene, dir);
+    inView.set(Object.assign({ alt: `${r.name} – ${cat.name} interior by Arvind Interior Works` }, r), dir);
     $$('.chip').forEach((ch, k) => ch.classList.toggle('on', k === cur));
     const on = $('.chip.on'); if (on) on.parentElement.scrollTo({ left: on.offsetLeft - on.parentElement.clientWidth / 2 + on.clientWidth / 2, behavior: 'smooth' });
     const info = $('#roomInfo');
