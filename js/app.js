@@ -303,6 +303,8 @@
     const n = cat.rooms.length; cur = (i + n) % n;
     const r = cat.rooms[cur];
     inView.set(Object.assign({ alt: `${r.name} – ${cat.name} interior by Arvind Interior Works` }, r), dir);
+    // preload the next and previous rooms so swiping feels instant
+    [1, -1].forEach(d => { const nb = cat.rooms[(cur + d + n) % n]; if (nb.img) new Image().src = IMG(nb.img); });
     $$('.chip').forEach((ch, k) => ch.classList.toggle('on', k === cur));
     const on = $('.chip.on'); if (on) on.parentElement.scrollTo({ left: on.offsetLeft - on.parentElement.clientWidth / 2 + on.clientWidth / 2, behavior: 'smooth' });
     const info = $('#roomInfo');

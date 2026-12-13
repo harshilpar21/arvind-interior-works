@@ -31,10 +31,10 @@ window.AIW = {
         { name: 'Master Bedroom', img: 'home-master', scene: 'master', text: 'A calm, hotel-style retreat with a statement headboard and smart wardrobes.', items: ['Upholstered headboard', 'Sliding / hinged wardrobes', 'Dresser & side tables', 'Soft mood lighting'] },
         { name: 'Kids Room', img: 'home-kids', scene: 'kids', text: 'Playful, safe and smart – space to sleep, study and grow.', items: ['Study table & bookshelves', 'Bright themed walls', 'Rounded safe edges', 'Toy storage'] },
         { name: 'Dining Area', img: 'home-dining', scene: 'dining', text: 'Meals together, styled beautifully with crockery units and pendant lights.', items: ['Crockery unit', 'Pendant lighting', 'Wall art & mirrors', 'Dining set selection'] },
-        { name: 'Pooja Room', scene: 'pooja', text: 'A peaceful, traditional space with carved details and divine lighting.', items: ['CNC jaali / carved panels', 'Marble & wood mandir', 'Bell & diya lighting', 'Storage for pooja items'] },
+        { name: 'Pooja Room', img: 'home-pooja', scene: 'pooja', text: 'A peaceful, traditional space with carved details and divine lighting.', items: ['CNC jaali / carved panels', 'Marble & wood mandir', 'Bell & diya lighting', 'Storage for pooja items'] },
         { name: 'Bathroom', img: 'home-bathroom', scene: 'washroom', text: 'Spa-like washrooms with glass partitions, vanity and anti-skid tiles.', items: ['Glass shower partition', 'Vanity with mirror', 'Wall & floor tiling', 'Fittings upgrade'] },
         { name: 'Balcony', img: 'home-balcony', scene: 'balcony', text: 'Turn your balcony into a green, relaxing sit-out with a swing.', items: ['Swing & seating', 'Vertical garden', 'Deck flooring', 'Weather-proof paint'] },
-        { name: 'Home Theatre', scene: 'theatre', text: 'Movie nights made premium – acoustic panels and recliner seating.', items: ['Acoustic wall panels', 'Projector / big screen wall', 'Recliner seating', 'Ambient lights'] }
+        { name: 'Home Theatre', img: 'home-theatre', scene: 'theatre', text: 'Movie nights made premium – acoustic panels and recliner seating.', items: ['Acoustic wall panels', 'Projector / big screen wall', 'Recliner seating', 'Ambient lights'] }
       ]
     },
     {
@@ -46,7 +46,7 @@ window.AIW = {
         { name: 'Bedroom', img: 'flat-bedroom', scene: 'bedroom', text: 'Restful bedrooms with storage beds and full-height wardrobes.', items: ['Hydraulic storage bed', 'Wardrobe with loft', 'Study corner', 'Curtains & blinds'] },
         { name: 'Entrance Foyer', img: 'flat-foyer', scene: 'living', text: 'A welcoming entrance with a console, mirror and warm lighting – your home’s first impression.', items: ['Console & mirror unit', 'Wall panelling', 'Shoe storage', 'Accent lights'] },
         { name: 'Dining Area', img: 'flat-dining', scene: 'dining', text: 'A compact, elegant dining corner with a crockery unit and pendant lights.', items: ['4 / 6 seater dining', 'Crockery unit', 'Pendant lighting', 'Feature art wall'] },
-        { name: 'Wardrobe & Walk-in', scene: 'wardrobe', text: 'Custom wardrobes with glass shutters, drawers and dresser.', items: ['Sliding or hinged shutters', 'Glass & profile doors', 'Internal drawers & hangers', 'Dresser with mirror'] },
+        { name: 'Wardrobe & Walk-in', img: 'flat-wardrobe', scene: 'wardrobe', text: 'Custom wardrobes with glass shutters, drawers and dresser.', items: ['Sliding or hinged shutters', 'Glass & profile doors', 'Internal drawers & hangers', 'Dresser with mirror'] },
         { name: 'Study / Work From Home', img: 'flat-study', scene: 'study', text: 'A focused home office with good light and smart shelving.', items: ['Ergonomic desk', 'Book & file shelves', 'Cable management', 'Task lighting'] },
         { name: 'Kids Room', img: 'home-kids', scene: 'kids', text: 'Colourful, safe and clever rooms that grow with your child.', items: ['Bunk / single beds', 'Themed wall painting', 'Study & toy storage', 'Soft flooring'] },
         { name: 'Bathroom', img: 'home-bathroom', scene: 'washroom', text: 'Fresh, modern bathrooms with clever storage.', items: ['Shower partition', 'Mirror cabinet', 'Tiles & fittings', 'Waterproofing'] },
@@ -69,7 +69,7 @@ window.AIW = {
       id: 'govt', name: 'Government Offices', short: 'Government', door: 'double', plate: 'GOVT. OFFICE',
       color: '#5b3a1e', intro: 'Durable, dignified and well-organised interiors for public offices and departments.',
       rooms: [
-        { name: 'Public Service Hall', scene: 'hall', text: 'Clear counters, token display and comfortable waiting for citizens.', items: ['Service counters', 'Queue & token area', 'Waiting seating', 'Signage'] },
+        { name: 'Public Service Hall', img: 'govt-hall', scene: 'hall', text: 'Clear counters, token display and comfortable waiting for citizens.', items: ['Service counters', 'Queue & token area', 'Waiting seating', 'Signage'] },
         { name: 'Officer Chamber', img: 'govt-chamber', scene: 'chamber', text: 'A dignified chamber with solid wood furniture and storage.', items: ['Executive table', 'Visitor seating', 'Wall clock & display', 'Book & file shelves'] },
         { name: 'Meeting Hall', img: 'office-conference', scene: 'conference', text: 'Meeting halls with AV setup and durable finishes.', items: ['Large meeting table', 'Projector wall', 'Acoustics', 'Lighting'] },
         { name: 'Records Room', img: 'govt-records', scene: 'records', text: 'Safe, organised record storage with compactors and racks.', items: ['Steel compactors', 'Labelled racks', 'Fire-safe finishes', 'Ventilation'] },
@@ -92,7 +92,7 @@ window.AIW = {
       color: '#0f5c63', intro: 'Spaces that sell – showrooms, shops, salons and cafés that customers remember.',
       rooms: [
         { name: 'Showroom', img: 'retail-showroom', scene: 'showroom', text: 'Display your products like a premium brand.', items: ['Display podiums', 'Glass façade', 'Track lighting', 'Brand wall'] },
-        { name: 'Retail Store', scene: 'retail', text: 'Smart racks, a billing counter and easy customer flow.', items: ['Wall racks & hangers', 'Billing counter', 'Trial room', 'Signage'] },
+        { name: 'Retail Store', img: 'retail-store', scene: 'retail', text: 'Smart racks, a billing counter and easy customer flow.', items: ['Wall racks & hangers', 'Billing counter', 'Trial room', 'Signage'] },
         { name: 'Salon & Spa', img: 'retail-salon', scene: 'salon', text: 'Glamorous salons with mirrors, stations and soft lighting.', items: ['Styling stations', 'Mirrors with lights', 'Wash area', 'Waiting lounge'] },
         { name: 'Café', img: 'retail-cafe', scene: 'cafe', text: 'Cosy cafés with character that customers love to post.', items: ['Coffee counter', 'Menu board wall', 'Seating mix', 'Pendant lights'] }
       ]
@@ -112,7 +112,7 @@ window.AIW = {
       color: '#2b9aa8', intro: 'Clean, calming and hygienic interiors for clinics, labs and hospitals.',
       rooms: [
         { name: 'Reception & Waiting', img: 'health-reception', scene: 'clinic', text: 'A calm, welcoming waiting area for patients.', items: ['Reception counter', 'Waiting seating', 'Anti-bacterial paint', 'Signage'] },
-        { name: 'Doctor Cabin', scene: 'doctor', text: 'A practical consultation room with exam bed and storage.', items: ['Consultation desk', 'Exam bed area', 'Storage', 'Partition'] },
+        { name: 'Doctor Cabin', img: 'health-doctor', scene: 'doctor', text: 'A practical consultation room with exam bed and storage.', items: ['Consultation desk', 'Exam bed area', 'Storage', 'Partition'] },
         { name: 'Patient Room', img: 'health-patient', scene: 'ward', text: 'Comfortable, easy-to-clean patient rooms.', items: ['Vinyl flooring', 'Washable walls', 'Bedside units', 'Soft lighting'] }
       ]
     },
@@ -120,9 +120,9 @@ window.AIW = {
       id: 'education', name: 'Schools & Institutes', short: 'Schools', door: 'green', plate: 'SCHOOL',
       color: '#2f5d46', intro: 'Bright, safe and inspiring learning spaces for schools, colleges and coaching centres.',
       rooms: [
-        { name: 'Classroom', scene: 'classroom', text: 'Bright classrooms that help children focus and learn.', items: ['Green / smart board wall', 'Student desks', 'Bright colours', 'Safe finishes'] },
+        { name: 'Classroom', img: 'school-classroom', scene: 'classroom', text: 'Bright classrooms that help children focus and learn.', items: ['Green / smart board wall', 'Student desks', 'Bright colours', 'Safe finishes'] },
         { name: 'Library', img: 'school-library', scene: 'library', text: 'Quiet, cosy libraries with plenty of shelving.', items: ['Book shelving', 'Reading tables', 'Reading nooks', 'Lighting'] },
-        { name: 'Staff Room', scene: 'staffroom', text: 'Comfortable staff rooms with storage for every teacher.', items: ['Meeting table', 'Lockers & shelves', 'Notice board', 'Pantry corner'] }
+        { name: 'Staff Room', img: 'school-staffroom', scene: 'staffroom', text: 'Comfortable staff rooms with storage for every teacher.', items: ['Meeting table', 'Lockers & shelves', 'Notice board', 'Pantry corner'] }
       ]
     }
   ],
