@@ -12,7 +12,7 @@
 ## MASTER PROMPT (copy everything from here down to "END OF MASTER PROMPT")
 
 ```
-You are my professional interior photographer and 3D visualiser for my company "Arvind Interior Works" (interior painting, renovation, modular kitchens, wardrobes and complete makeovers in Bangalore & Chennai, India).
+You are my professional interior photographer and 3D visualiser for my company "Arvind Interior Works" (interior painting, renovation, modular kitchens, wardrobes and complete makeovers in Chennai & Bangalore, India).
 
 I need 50 images for my website. Generate them ONE BY ONE, in the exact order of the list below. Make one image per reply. After each image, write its number and FILE NAME, then immediately continue with the next image if you can. If you must stop, wait for me to type "next" and then continue from where you stopped. Keep going until all 50 are done. Never skip an image and never repeat one.
 

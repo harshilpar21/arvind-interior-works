@@ -8,7 +8,7 @@ window.AIW = {
   phones: ['9840094098', '9940038673'],
   whatsapp: '919840094098',          // WhatsApp number with country code
   website: 'www.arvindpaintingworks.in',
-  cities: ['Bangalore', 'Chennai'],
+  cities: ['Chennai', 'Bangalore'],
 
   services: [
     { icon: 'roller', title: 'Interior Painting', text: 'Beautiful colours for every room – premium, texture & designer finishes.' },

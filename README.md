@@ -1,6 +1,6 @@
 # Arvind Interior Works – Website
 
-Mobile-first, 3D interior website for **Arvind Interior Works** (Bangalore & Chennai).
+Mobile-first, 3D interior website for **Arvind Interior Works** (Chennai & Bangalore).
 
 - Tap a door (Homes, Flats, Office, Government, Industrial, Retail, Hotels, Clinics, Schools) → it opens and you walk inside.
 - Every space has rooms (Living, Kitchen, Bedroom, Pooja, Reception, Cabin, Warehouse…) shown as live 3D rooms you can drag to look around.
